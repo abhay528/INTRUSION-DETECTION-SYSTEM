@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-IDS | Network Intrusion Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="#6366f1" stroke-width="2"/>
+                        <path d="M16 6L16 26M6 16L26 16" stroke="#6366f1" stroke-width="1.5" opacity="0.3"/>
+                        <circle cx="16" cy="16" r="4" fill="#6366f1"/>
+                        <circle cx="16" cy="8" r="2" fill="#22c55e"/>
+                        <circle cx="16" cy="24" r="2" fill="#ef4444"/>
+                        <circle cx="8" cy="16" r="2" fill="#f59e0b"/>
+                        <circle cx="24" cy="16" r="2" fill="#06b6d4"/>
+                    </svg>
+                    <h1>AI-IDS</h1>
+                </div>
+                <span class="subtitle">Network Intrusion Detection System</span>
+            </div>
+            <div class="header-right">
+                <div class="status-indicator" id="systemStatus">
+                    <span class="status-dot"></span>
+                    <span>System Active</span>
+                </div>
+                <div class="model-badge" id="modelVersion">Model v--</div>
+            </div>
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon packets-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="packetsAnalyzed">0</span>
+                        <span class="stat-label">Packets Analyzed</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon threats-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="threatsDetected">0</span>
+                        <span class="stat-label">Threats Detected</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon alerts-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 01-3.46 0"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="activeAlerts">0</span>
+                        <span class="stat-label">Active Alerts</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon flows-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="activeFlows">0</span>
+                        <span class="stat-label">Active Flows</span>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Two-column layout -->
+            <div class="content-grid">
+                <!-- Alerts Panel -->
+                <section class="panel alerts-panel">
+                    <div class="panel-header">
+                        <h2>Live Alerts</h2>
+                        <div class="panel-actions">
+                            <select id="severityFilter" class="filter-select">
+                                <option value="">All Severities</option>
+                                <option value="critical">Critical</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="alerts-list" id="alertsList">
+                        <div class="empty-state">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+                                <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                            <p>No alerts detected. System monitoring active.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Traffic Monitor -->
+                <section class="panel traffic-panel">
+                    <div class="panel-header">
+                        <h2>Network Traffic</h2>
+                        <span class="live-badge">LIVE</span>
+                    </div>
+                    <div class="traffic-chart" id="trafficChart">
+                        <canvas id="trafficCanvas"></canvas>
+                    </div>
+                    <div class="traffic-table-wrap">
+                        <table class="traffic-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Source</th>
+                                    <th>Destination</th>
+                                    <th>Protocol</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trafficTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+
+            <!-- Attack Distribution -->
+            <section class="panel full-width">
+                <div class="panel-header">
+                    <h2>Attack Type Distribution</h2>
+                </div>
+                <div class="attack-grid" id="attackGrid">
+                    <div class="attack-card dos">
+                        <span class="attack-name">DoS</span>
+                        <span class="attack-count" id="dosCount">0</span>
+                    </div>
+                    <div class="attack-card probe">
+                        <span class="attack-name">Probe</span>
+                        <span class="attack-count" id="probeCount">0</span>
+                    </div>
+                    <div class="attack-card r2l">
+                        <span class="attack-name">R2L</span>
+                        <span class="attack-count" id="r2lCount">0</span>
+                    </div>
+                    <div class="attack-card u2r">
+                        <span class="attack-name">U2R</span>
+                        <span class="attack-count" id="u2rCount">0</span>
+                    </div>
+                    <div class="attack-card unknown">
+                        <span class="attack-name">Unknown</span>
+                        <span class="attack-count" id="unknownCount">0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  ids:
+    build: .
+    container_name: ai-ids
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - APP_ENV=production
+      - DEBUG=false
+      - CAPTURE_INTERFACE=eth0
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    restart: unless-stopped

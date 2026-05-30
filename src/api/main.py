@@ -78,6 +78,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Mount dashboard static files (CSS, JS, etc.)
+_dashboard_dir = Path(__file__).parent.parent.parent / "dashboard"
+if _dashboard_dir.exists():
+    app.mount(
+        "/dashboard",
+        StaticFiles(directory=str(_dashboard_dir), html=True),
+        name="dashboard",
+    )
 
 
 # --- REST Endpoints ---
@@ -85,7 +93,7 @@ app.add_middleware(
 @app.get("/", response_class=HTMLResponse)
 async def dashboard():
     """Serve the monitoring dashboard."""
-    dashboard_path = Path(__file__).parent.parent.parent / "dashboard" / "index.html"
+    dashboard_path = _dashboard_dir / "index.html"
     if dashboard_path.exists():
         return FileResponse(dashboard_path)
     return HTMLResponse("<h1>AI-IDS Dashboard</h1><p>Dashboard files not found.</p>")

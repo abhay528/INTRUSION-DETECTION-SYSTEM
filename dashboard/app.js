@@ -3,6 +3,21 @@
  * Real-time monitoring interface for the Intrusion Detection System
  */
 
+/**
+ * Escape HTML special characters to prevent XSS when inserting into innerHTML.
+ * @param {*} unsafe - Value to escape (coerced to string).
+ * @returns {string} Escaped string safe for HTML interpolation.
+ */
+function escapeHtml(unsafe) {
+    const str = String(unsafe ?? '');
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 class IDSDashboard {
     constructor() {
         this.wsAlerts = null;
@@ -168,12 +183,12 @@ class IDSDashboard {
         }
 
         container.innerHTML = filtered.slice(0, 50).map(alert => `
-            <div class="alert-item ${alert.severity}" data-id="${alert.id}">
-                <span class="alert-severity ${alert.severity}">${alert.severity}</span>
+            <div class="alert-item ${escapeHtml(alert.severity)}" data-id="${escapeHtml(alert.id)}">
+                <span class="alert-severity ${escapeHtml(alert.severity)}">${escapeHtml(alert.severity)}</span>
                 <div class="alert-content">
-                    <div class="alert-title">${alert.attack_type} Attack</div>
+                    <div class="alert-title">${escapeHtml(alert.attack_type)} Attack</div>
                     <div class="alert-meta">
-                        ${alert.src_ip}:${alert.src_port} → ${alert.dst_ip}:${alert.dst_port}
+                        ${escapeHtml(alert.src_ip)}:${escapeHtml(alert.src_port)} → ${escapeHtml(alert.dst_ip)}:${escapeHtml(alert.dst_port)}
                         | ${new Date(alert.timestamp).toLocaleTimeString()}
                         | ${(alert.confidence * 100).toFixed(1)}%
                     </div>
@@ -198,11 +213,11 @@ class IDSDashboard {
         const rows = data.slice(0, 10).map(item => `
             <tr>
                 <td>${new Date(item.timestamp).toLocaleTimeString()}</td>
-                <td>${item.src_ip}</td>
-                <td>${item.dst_ip}</td>
-                <td>${item.protocol}</td>
+                <td>${escapeHtml(item.src_ip)}</td>
+                <td>${escapeHtml(item.dst_ip)}</td>
+                <td>${escapeHtml(item.protocol)}</td>
                 <td><span class="status-badge ${item.is_threat ? 'threat' : 'safe'}">
-                    ${item.is_threat ? item.attack_type : 'Normal'}
+                    ${item.is_threat ? escapeHtml(item.attack_type) : 'Normal'}
                 </span></td>
             </tr>
         `).join('');
